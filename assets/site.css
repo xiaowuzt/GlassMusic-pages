@@ -515,6 +515,10 @@ a {
     color: var(--muted);
 }
 
+.login-panel p:empty { display: none; }
+.login-panel .form-error { color: #ad3030; }
+button:disabled { cursor: wait; opacity: .65; }
+
 .admin-shell {
     min-height: 100vh;
 }
@@ -956,7 +960,18 @@ a {
     }
 
     .admin-sidebar__footer {
-        display: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 0 0 0 auto;
+        padding: 0;
+        border: 0;
+        white-space: nowrap;
+    }
+
+    .admin-sidebar__footer .text-button {
+        color: #fff;
     }
 
     .admin-main {
@@ -1032,6 +1047,12 @@ a {
 
     .admin-nav {
         overflow-x: auto;
+    }
+
+    .admin-sidebar__footer {
+        margin-top: 10px;
+        padding: 6px 10px;
+        border-top: 1px solid #31434e;
     }
 
     .admin-nav__item {

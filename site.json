@@ -1,25 +1,29 @@
 {
-    "ok": true,
-    "site": {
-        "name": "GlassMusic",
-        "officialGroup": "1013680557"
-    },
-    "maintenance": {
-        "enabled": false
-    },
-    "latestRelease": {
-        "versionName": "5.8.1",
-        "title": "GlassMusic 5.8.1",
-        "notes": "本次更新：1. 完成播放核心、离线下载、队列、歌词、音效、统计、桌面组件、Android Auto 与多设备加密同步等全量增强。2. 优化音乐加载与失败换源，新增短期令牌音源代理，Release 不再内置第三方 Key，并补齐安全混淆与核心测试。",
-        "downloadUrl": "",
-        "forceUpdate": false,
-        "updatedAt": "2026-07-25T02:05:00+08:00"
-    },
-    "announcements": [
-        {
-            "title": "GlassMusic 官方网站上线",
-            "content": "这里会发布软件公告、版本更新和维护通知。遇到问题可加入官方群 1013680557。",
-            "updatedAt": "2026-07-23T22:00:00+08:00"
-        }
-    ]
+  "ok": true,
+  "site": {
+    "name": "GlassMusic",
+    "officialGroup": "1013680557"
+  },
+  "maintenance": {
+    "enabled": false
+  },
+  "announcements": [
+    {
+      "id": 1,
+      "title": "GlassMusic 官方网站上线",
+      "content": "这里会发布软件公告、版本更新和维护通知。遇到问题可加入官方群 1013680557。",
+      "createdAt": "2026-07-23T14:00:00+00:00",
+      "updatedAt": "2026-07-23T14:00:00+00:00"
+    }
+  ],
+  "latestRelease": {
+    "id": 2,
+    "notes": "本次更新：1. 完成播放核心、离线下载、队列、歌词、音效、统计、桌面组件、Android Auto 与多设备加密同步等全量增强。2. 优化音乐加载与失败换源，新增短期令牌音源代理，Release 不再内置第三方 Key，并补齐安全混淆与核心测试。",
+    "title": "GlassMusic 5.8.1",
+    "updatedAt": "2026-07-24T18:05:00+00:00",
+    "downloadUrl": "",
+    "forceUpdate": false,
+    "versionCode": 25,
+    "versionName": "5.8.1"
+  }
 }

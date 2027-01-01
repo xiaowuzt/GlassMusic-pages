@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'self' https://nrhfqptkyvjzmgdksgie.supabase.co; object-src 'none'; base-uri 'self'; form-action 'none'">
+    <title>GlassMusic 控制中心</title>
+    <link rel="stylesheet" href="assets/site.css">
+    <script type="module" data-backend="cloud" src="assets/admin.js"></script>
+</head>
+<body class="admin-page">
+    <section id="login-view" class="login-view">
+        <form id="login-form" class="login-panel">
+            <a class="brand" href="./">
+                <span class="brand-mark" aria-hidden="true">♪</span>
+                <span>GlassMusic</span>
+            </a>
+            <div>
+                <p class="eyebrow">Control center</p>
+                <h1>管理后台</h1>
+                <p id="login-description">使用本机管理员密码登录。</p>
+            </div>
+            <label class="field" id="email-field" hidden>
+                <span>管理员邮箱</span>
+                <input id="login-email" type="email" autocomplete="username" maxlength="254" placeholder="name@example.com">
+            </label>
+            <label class="field" id="password-field">
+                <span>管理员密码</span>
+                <input id="login-password" type="password" autocomplete="current-password" required>
+            </label>
+            <button id="login-submit" class="button button--primary button--wide" type="submit">登录</button>
+            <button id="login-method" class="text-button" type="button" hidden>使用密码登录</button>
+            <p id="login-hint" class="form-hint" role="status"></p>
+            <p id="login-error" class="form-error" role="alert"></p>
+        </form>
+    </section>
+
+    <div id="admin-shell" class="admin-shell" hidden>
+        <aside class="admin-sidebar">
+            <a class="brand" href="./">
+                <span class="brand-mark" aria-hidden="true">♪</span>
+                <span>GlassMusic</span>
+            </a>
+            <nav class="admin-nav" aria-label="后台导航">
+                <button class="admin-nav__item is-active" type="button" data-view="dashboard">概览</button>
+                <button class="admin-nav__item" type="button" data-view="announcements">公告</button>
+                <button class="admin-nav__item" type="button" data-view="releases">版本</button>
+                <button class="admin-nav__item" type="button" data-view="maintenance">维护</button>
+            </nav>
+            <div class="admin-sidebar__footer">
+                <a href="./" target="_blank" rel="noopener">查看公开站点</a>
+                <button id="logout-button" class="text-button" type="button">退出登录</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <div>
+                    <p class="eyebrow">Operations</p>
+                    <h1 id="view-title">运营概览</h1>
+                </div>
+                <button id="refresh-button" class="button button--quiet" type="button">刷新数据</button>
+            </header>
+
+            <section class="admin-view is-active" data-panel="dashboard">
+                <div class="metric-grid">
+                    <article class="metric-card">
+                        <span>今日活跃用户</span>
+                        <strong id="metric-active">0</strong>
+                        <small>接入客户端心跳后显示</small>
+                    </article>
+                    <article class="metric-card metric-card--green">
+                        <span>今日新增用户</span>
+                        <strong id="metric-new">0</strong>
+                        <small>接入客户端心跳后显示</small>
+                    </article>
+                    <article class="metric-card metric-card--amber">
+                        <span>累计用户</span>
+                        <strong id="metric-total">0</strong>
+                        <small>接入客户端心跳后显示</small>
+                    </article>
+                </div>
+
+                <section class="workspace-section">
+                    <div class="workspace-heading">
+                        <div>
+                            <h2>近 14 天趋势</h2>
+                            <p>蓝色为活跃用户，绿色为新增用户。</p>
+                        </div>
+                    </div>
+                    <div id="trend-chart" class="trend-chart" aria-label="近 14 天用户趋势"></div>
+                </section>
+
+                <section class="workspace-section summary-grid">
+                    <div>
+                        <h2>当前运行状态</h2>
+                        <p id="dashboard-maintenance">读取中</p>
+                    </div>
+                    <div>
+                        <h2>当前公开版本</h2>
+                        <p id="dashboard-release">读取中</p>
+                    </div>
+                    <div>
+                        <h2>已发布公告</h2>
+                        <p id="dashboard-announcements">读取中</p>
+                    </div>
+                </section>
+            </section>
+
+            <section class="admin-view" data-panel="announcements">
+                <div class="editor-layout">
+                    <form id="announcement-form" class="editor-form">
+                        <div class="workspace-heading">
+                            <div>
+                                <h2 id="announcement-form-title">新建公告</h2>
+                                <p>发布后 APP 和公开网站都会读取最新公告。</p>
+                            </div>
+                            <button id="announcement-reset" class="text-button" type="button">清空</button>
+                        </div>
+                        <input id="announcement-id" type="hidden">
+                        <label class="field">
+                            <span>公告标题</span>
+                            <input id="announcement-title" required maxlength="80">
+                        </label>
+                        <label class="field">
+                            <span>公告内容</span>
+                            <textarea id="announcement-content" required maxlength="5000" rows="10"></textarea>
+                        </label>
+                        <label class="check-row">
+                            <input id="announcement-published" type="checkbox" checked>
+                            <span>立即发布</span>
+                        </label>
+                        <button class="button button--primary" type="submit">保存公告</button>
+                    </form>
+                    <div class="record-list-wrap">
+                        <div class="workspace-heading">
+                            <div>
+                                <h2>公告记录</h2>
+                                <p>草稿不会在 APP 和公开网站显示。</p>
+                            </div>
+                        </div>
+                        <div id="admin-announcement-list" class="record-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-view" data-panel="releases">
+                <div class="editor-layout">
+                    <form id="release-form" class="editor-form">
+                        <div class="workspace-heading">
+                            <div>
+                                <h2 id="release-form-title">发布版本</h2>
+                                <p>版本号高于客户端时，APP 才会显示更新。</p>
+                            </div>
+                            <button id="release-reset" class="text-button" type="button">清空</button>
+                        </div>
+                        <input id="release-id" type="hidden">
+                        <div class="field-grid">
+                            <label class="field">
+                                <span>版本名称</span>
+                                <input id="release-version-name" required maxlength="40" placeholder="4.5.6">
+                            </label>
+                            <label class="field">
+                                <span>版本代码</span>
+                                <input id="release-version-code" required type="number" min="1" step="1" placeholder="15">
+                            </label>
+                        </div>
+                        <label class="field">
+                            <span>更新标题</span>
+                            <input id="release-title-input" required maxlength="80">
+                        </label>
+                        <label class="field">
+                            <span>更新内容</span>
+                            <textarea id="release-notes-input" required maxlength="8000" rows="8"></textarea>
+                        </label>
+                        <label class="field">
+                            <span>APK 下载地址</span>
+                            <input id="release-download-url" required type="url" maxlength="2048">
+                        </label>
+                        <div class="check-grid">
+                            <label class="check-row">
+                                <input id="release-force" type="checkbox">
+                                <span>强制更新</span>
+                            </label>
+                            <label class="check-row">
+                                <input id="release-published" type="checkbox" checked>
+                                <span>立即发布</span>
+                            </label>
+                        </div>
+                        <button class="button button--primary" type="submit">保存版本</button>
+                    </form>
+                    <div class="record-list-wrap">
+                        <div class="workspace-heading">
+                            <div>
+                                <h2>版本记录</h2>
+                                <p>最高版本代码的已发布记录会作为当前版本。</p>
+                            </div>
+                        </div>
+                        <div id="admin-release-list" class="record-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-view" data-panel="maintenance">
+                <form id="settings-form" class="settings-form">
+                    <section class="workspace-section">
+                        <div class="workspace-heading">
+                            <div>
+                                <h2>站点信息</h2>
+                                <p>官方群会同步显示在 APP 和公开网站。</p>
+                            </div>
+                        </div>
+                        <div class="field-grid">
+                            <label class="field">
+                                <span>站点名称</span>
+                                <input id="settings-site-name" required maxlength="50">
+                            </label>
+                            <label class="field">
+                                <span>官方群</span>
+                                <input id="settings-group" required maxlength="30">
+                            </label>
+                        </div>
+                    </section>
+
+                    <section class="workspace-section maintenance-editor">
+                        <div class="workspace-heading">
+                            <div>
+                                <h2>维护模式</h2>
+                                <p>开启后 APP 会显示维护页面并阻止进入主要功能。</p>
+                            </div>
+                            <label class="toggle-control">
+                                <input id="maintenance-enabled" type="checkbox">
+                                <span></span>
+                            </label>
+                        </div>
+                        <label class="field">
+                            <span>维护标题</span>
+                            <input id="maintenance-title" required maxlength="80">
+                        </label>
+                        <label class="field">
+                            <span>维护说明</span>
+                            <textarea id="maintenance-message" required maxlength="2000" rows="6"></textarea>
+                        </label>
+                        <label class="field">
+                            <span>预计恢复时间</span>
+                            <input id="maintenance-end" maxlength="80" placeholder="例如：7 月 24 日 02:00">
+                        </label>
+                    </section>
+                    <button class="button button--primary" type="submit">保存设置</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <div id="admin-toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

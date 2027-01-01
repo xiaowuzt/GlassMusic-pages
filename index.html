@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="GlassMusic 官方公告、版本更新与下载站点">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'self' https://nrhfqptkyvjzmgdksgie.supabase.co; object-src 'none'; base-uri 'self'">
     <title>GlassMusic | 公告与更新</title>
     <link rel="stylesheet" href="assets/site.css">
-    <script data-site="site.json" type="module" src="assets/site.js"></script>
+    <script type="module" data-backend="cloud" src="assets/site.js"></script>
 </head>
 <body class="public-page">
     <header class="site-header">
@@ -52,7 +52,7 @@
                 <div class="section-heading">
                     <p class="eyebrow">Latest release</p>
                     <h2>最新版本</h2>
-                    <p>查看最近发布的 Android 版本和更新说明。</p>
+                    <p>更新类型、版本说明和下载地址均由官方后台统一发布。</p>
                 </div>
                 <article id="release-panel" class="release-panel is-loading" aria-live="polite">
                     <div class="release-meta">
@@ -104,7 +104,7 @@
     <footer class="site-footer">
         <div class="content-shell">
             <span>GlassMusic 官方发布中心</span>
-            <a href="http://127.0.0.1:18793/admin.html" rel="noreferrer">管理后台（本机）</a>
+            <a href="admin.html">管理后台</a>
         </div>
     </footer>
 

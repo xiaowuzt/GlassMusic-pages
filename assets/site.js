@@ -1,4 +1,4 @@
-const snapshot = document.querySelector('script[data-site]')?.dataset.site;
+const cloud = !!document.querySelector('script[data-backend="cloud"]');
 
 const byId = (id) => document.getElementById(id);
 const toast = byId('toast');
@@ -99,12 +99,30 @@ function renderAnnouncements(items) {
 
 async function loadSite() {
     try {
-        const response = await fetch(snapshot || 'api/index.php?action=public.site', { headers: { Accept: 'application/json' } });
-        const data = await response.json();
-        if (!response.ok || !data.ok) throw new Error(data.message || '读取失败');
+        let data;
+        if (cloud) {
+            const api = await import('./supabase-api.js');
+            try {
+                data = await api.loadPublicSnapshot();
+            } catch {
+                const response = await fetch('site.json', { cache: 'no-cache' });
+                data = await response.json();
+                if (!response.ok || !data.ok) throw new Error('读取失败');
+                showToast('云端暂时不可用，正在显示上次发布的快照。');
+            }
+            if (data.latestRelease && !api.validDownload(data.latestRelease.downloadUrl)) {
+                data.latestRelease.downloadUrl = '';
+            }
+        } else {
+            const response = await fetch('api/index.php?action=public.site', { headers: { Accept: 'application/json' } });
+            data = await response.json();
+            if (!response.ok || !data.ok) throw new Error(data.message || '读取失败');
+        }
         document.title = `${data.site.name} | 公告与更新`;
+        byId('hero-title').textContent = data.site.name;
+        document.querySelector('.brand span:last-child').textContent = data.site.name;
         byId('official-group').textContent = data.site.officialGroup || '1013680557';
-        if (snapshot && !data.maintenance?.enabled) {
+        if (!data.maintenance?.enabled) {
             byId('status-title').textContent = '版本与公告';
             byId('status-message').textContent = data.latestRelease?.downloadUrl
                 ? '请查看下方版本说明。' : '下载链接暂不可用，请关注后续公告。';
