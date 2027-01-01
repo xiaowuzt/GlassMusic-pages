@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="GlassMusic 官方公告、版本更新与下载站点">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'">
+    <title>GlassMusic | 公告与更新</title>
+    <link rel="stylesheet" href="assets/site.css">
+    <script data-site="site.json" type="module" src="assets/site.js"></script>
+</head>
+<body class="public-page">
+    <header class="site-header">
+        <a class="brand" href="./" aria-label="GlassMusic 首页">
+            <span class="brand-mark" aria-hidden="true">♪</span>
+            <span>GlassMusic</span>
+        </a>
+        <nav aria-label="主导航">
+            <a href="#release">版本</a>
+            <a href="#announcements">公告</a>
+            <a href="#community">官方群</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="product-hero" aria-labelledby="hero-title">
+            <img class="product-hero__image" src="assets/app-preview.jpg" alt="GlassMusic 液态玻璃界面预览">
+            <div class="product-hero__veil"></div>
+            <div class="product-hero__content">
+                <p class="eyebrow">官方发布中心</p>
+                <h1 id="hero-title">GlassMusic</h1>
+                <p class="hero-copy">软件公告、版本更新、维护状态与官方下载。</p>
+                <div class="hero-actions">
+                    <a id="primary-download" class="button button--primary is-disabled" href="#release" aria-disabled="true">正在获取版本</a>
+                    <a class="button button--quiet" href="#announcements">查看公告</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="service-status" class="status-band" aria-live="polite">
+            <div class="content-shell status-band__inner">
+                <span id="status-dot" class="status-dot"></span>
+                <div>
+                    <strong id="status-title">正在检查服务状态</strong>
+                    <p id="status-message">请稍候</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="release" class="section-band">
+            <div class="content-shell split-layout">
+                <div class="section-heading">
+                    <p class="eyebrow">Latest release</p>
+                    <h2>最新版本</h2>
+                    <p>查看最近发布的 Android 版本和更新说明。</p>
+                </div>
+                <article id="release-panel" class="release-panel is-loading" aria-live="polite">
+                    <div class="release-meta">
+                        <span id="release-version" class="version-badge">读取中</span>
+                        <span id="release-type" class="type-badge">普通更新</span>
+                    </div>
+                    <h3 id="release-title">正在读取最新版本</h3>
+                    <p id="release-notes">请稍候。</p>
+                    <div class="release-footer">
+                        <time id="release-time"></time>
+                        <a id="release-download" class="button button--primary is-disabled" href="#" aria-disabled="true">下载 APK</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="announcements" class="section-band section-band--muted">
+            <div class="content-shell">
+                <div class="section-heading section-heading--row">
+                    <div>
+                        <p class="eyebrow">Announcements</p>
+                        <h2>软件公告</h2>
+                    </div>
+                    <p id="announcement-count">正在读取</p>
+                </div>
+                <div id="announcement-list" class="announcement-list" aria-live="polite">
+                    <article class="announcement-card skeleton-block"></article>
+                    <article class="announcement-card skeleton-block"></article>
+                </div>
+            </div>
+        </section>
+
+        <section id="community" class="community-band">
+            <div class="content-shell community-band__inner">
+                <div>
+                    <p class="eyebrow">Community</p>
+                    <h2>GlassMusic 官方群</h2>
+                    <p>反馈播放问题、获取更新消息或参与功能讨论。</p>
+                </div>
+                <div class="group-number-wrap">
+                    <span>QQ群</span>
+                    <strong id="official-group">1013680557</strong>
+                    <button id="copy-group" class="button button--quiet" type="button">复制群号</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="content-shell">
+            <span>GlassMusic 官方发布中心</span>
+            <a href="#hero-title">返回顶部</a>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
